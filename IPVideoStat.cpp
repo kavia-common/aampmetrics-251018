@@ -19,7 +19,7 @@
 
 /**
  * @file VideoStat.cpp
- * @brief VideoStat data packing and storage
+ * @brief VideoStat data packing and storage 
  */
 bool g_ForPartnerApps = false;
 
@@ -77,6 +77,12 @@ char * CVideoStat::ToJsonString(const char* additionalData, bool forPA) const
 		{
 			jsonObj =  cJSON_CreateNumber(mErrorDropCount);
 			cJSON_AddItemToObject(monitor, TAG_ERR_DROP, jsonObj);
+		}
+
+		if(mRateCorrectionCount > 0)
+		{
+			jsonObj =  cJSON_CreateNumber(mRateCorrectionCount);
+                        cJSON_AddItemToObject(monitor, TAG_RATE_CORRECTION, jsonObj);
 		}
 
 		if(mDisplayWidth != 0)

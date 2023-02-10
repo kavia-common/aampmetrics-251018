@@ -68,6 +68,7 @@ extern bool g_ForPartnerApps;
 #define TAG_TOTAL_ERROR                         (g_ForPartnerApps ?"totalError":"tl") 			/**< total error so far */
 #define TAG_NUM_GAPS		      	        (g_ForPartnerApps ?"numOfGaps":"ng") 			/**< total number of period gaps in the case of DASH playback */
 #define TAG_REPORT_TIME                         (g_ForPartnerApps ?"creationTime":"ct") 		/**< stats report creation time */
+#define TAG_RATE_CORRECTION                     (g_ForPartnerApps ?"rateCorrection":"rc") 		/**< Total rate correction for latency adjustment */
 
 /**
  *  @enum E_VideoStatTrackType

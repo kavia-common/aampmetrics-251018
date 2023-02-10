@@ -49,6 +49,7 @@ private:
 	long long mTotalVideoDuration;
 	int mNetworkDropCount;
 	int mErrorDropCount;
+	int mRateCorrectionCount;
 	bool mbTsb;
 	int mDisplayWidth;  	/**< TV Display Width */
 	int mDisplayHeight; 	/**< TV Display Height */
@@ -70,7 +71,7 @@ public:
 	 *   @return None
 	 */
 	CVideoStat(std::string mediaFormat = "") : mMediaFormat(mediaFormat), mTmeToTopProfile(0), mTimeAtTopProfile(0),mTotalVideoDuration(0), mNetworkDropCount(COUNT_NONE), mErrorDropCount (COUNT_NONE),
-					mMapStreamInfo(),mMapLang(),mMapLicenseInfo(),mbTsb(false),mDisplayWidth(0),mDisplayHeight(0),mbProfileCapped(false), mLiveLatency(0),mPlaybackMode("NOT SET")
+					mMapStreamInfo(),mMapLang(),mMapLicenseInfo(),mbTsb(false),mDisplayWidth(0),mDisplayHeight(0),mbProfileCapped(false), mLiveLatency(0),mPlaybackMode("NOT SET"), mRateCorrectionCount(COUNT_NONE)
 	{
 		ManifestGenericStats::totalGaps = 0;
 		CSessionSummary::totalErrorCount = 0;
@@ -219,6 +220,14 @@ public:
 	 *   @return None
 	 */
 	void Increment_Data(VideoStatDataType dataType,VideoStatTrackType eType, long bitrate, long downloadTimeMs, int response, bool connectivity, int audioIndex = 1, ManifestData * manifestData = nullptr);
+
+	/**
+	 *   @brief Increment RateCorrectionCount
+	 *   This is count which indicates the number of time rate corrected for catching up the live latency
+	 *
+	 *   @return None
+	 */
+	void Increment_RateCorrectionCount() { mRateCorrectionCount++; }
 
 	/**
 	 *   @fn SetFailedFragmentUrl
