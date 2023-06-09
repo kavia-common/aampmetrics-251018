@@ -42,6 +42,7 @@ const std::string CMCDTOPBITRATE = "tb=";
 const std::string CMCDBUFFERSTARVATION = "bs";
 const std::string CMCDBUFFERLENGTH = "bl=";
 const std::string CMCDNEXTURL = "nor=";
+const std::string CMCDNEXTRANGEREQUEST = "nrr=";
 
 /**
  * @class   CMCDHeaders
@@ -60,9 +61,10 @@ protected:
 	int bufferLength;
 	bool bufferStarvation;
 	std::string nextUrl;
+	std::string mNextRange;
 
 public:
-	CMCDHeaders() : sessionId(""), mediaType(""), firstByte(0), lastByte(0), dnsLookUptime(0), bufferStarvation(false), bitrate(0), topBitrate(0), bufferLength(0), nextUrl("") {}
+	CMCDHeaders() : sessionId(""), mediaType(""), firstByte(0), lastByte(0), dnsLookUptime(0), bufferStarvation(false), bitrate(0), topBitrate(0), bufferLength(0), nextUrl(""),mNextRange("") {}
 	virtual void SetNetworkMetrics(const int &startTransferTime,const int &totalTime,const int &dnsLookUpTime);
 	virtual void GetNetworkMetrics(int &startTransferTime, int &totalTime, int &dnsLookUpTime);
 	virtual void SetSessionId(const std::string &sid);
@@ -75,6 +77,7 @@ public:
 	virtual std::string GetMediaType();
 	virtual void SetNextUrl(const std::string &url);
 	virtual void BuildCMCDCustomHeaders(std::unordered_map<std::string, std::vector<std::string>> &mCMCDCustomHeaders);
+	virtual void SetNextRange(const std::string &nextrange);
 	virtual ~CMCDHeaders() {};
 };
 

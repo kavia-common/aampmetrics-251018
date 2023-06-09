@@ -57,6 +57,10 @@ void AudioCMCDHeaders::BuildCMCDCustomHeaders(std::unordered_map<std::string, st
 	{
 		headerValue.push_back(CMCDBUFFERLENGTH+std::to_string(bufferLength)+delimiter+CMCDNEXTURL+nextUrl+delimiter+CMCDDns+std::to_string(dnsLookUptime)+delimiter+CMCDFirstByte+std::to_string(firstByte)+delimiter+CMCDLastByte+std::to_string(lastByte));
 	}
+	else if(!mNextRange.empty())
+        {
+                headerValue.push_back(CMCDBUFFERLENGTH+std::to_string(bufferLength)+delimiter+CMCDNEXTRANGEREQUEST+mNextRange+delimiter+CMCDFirstByte+std::to_string(firstByte)+delimiter+CMCDLastByte+std::to_string(lastByte));
+        }
 	else
 	{
 		headerValue.push_back(CMCDBUFFERLENGTH+std::to_string(bufferLength)+delimiter+CMCDNEXTURL+nextUrl+delimiter+CMCDFirstByte+std::to_string(firstByte)+delimiter+CMCDLastByte+std::to_string(lastByte));

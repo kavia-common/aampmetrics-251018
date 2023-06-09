@@ -146,3 +146,12 @@ void CMCDHeaders::BuildCMCDCustomHeaders(std::unordered_map<std::string, std::ve
 	mCMCDCustomHeaders["CMCD-Session:"] = headerValue;
 	headerValue.clear();
 }
+
+/**
+ * @brief   SetNextRange -> SegmentBase MPD
+ * @param
+ */
+void  CMCDHeaders::SetNextRange(const std::string &nextrange)
+{
+	mNextRange = nextrange;
+}
